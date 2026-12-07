@@ -1,0 +1,53 @@
+// Name: Muhammad Samiullah
+// Roll No: 2026-uam-5611
+
+#include <iostream>
+#include <iomanip>
+using namespace std;
+
+int main() {
+    const int teams = 4;
+    const int matches = 3;
+    int bestTeam = 1;
+    int highestTotal = -1;
+
+    for (int team = 1; team <= teams; team++) {
+        int total = 0;
+
+        for (int match = 1; match <= matches; match++) {
+            int runs;
+            cout << "Team " << team << ", match "
+                 << match << " runs: ";
+            cin >> runs;
+            if (!cin) {
+                cout << "Invalid input\n";
+                return 0;
+            }
+
+            while (runs < 0 || runs > 500) {
+                cout << "Invalid runs. Enter a value from 0 to 500: ";
+                cin >> runs;
+                if (!cin) {
+                    cout << "Invalid input\n";
+                    return 0;
+                }
+            }
+            total += runs;
+        }
+
+        double average = static_cast<double>(total) / matches;
+        cout << "Team " << team << " total: " << total
+             << "  average: " << fixed << setprecision(2)
+             << average << '\n';
+
+        if (total > highestTotal) {
+            highestTotal = total;
+            bestTeam = team;
+        }
+    }
+
+    cout << "Best team: Team " << bestTeam
+         << " with " << highestTotal << " runs\n";
+
+    return 0;
+}

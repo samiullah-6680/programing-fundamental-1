@@ -1,0 +1,132 @@
+#include <iostream>
+#include <cassert>
+using namespace std;
+
+bool isPrime(int n)
+{
+    if (n <= 1)
+        return false;
+
+    for (int i = 2; i < n; i++)
+    {
+        if (n % i == 0)
+            return false;
+    }
+
+    return true;
+}
+
+int gcd(int a, int b)
+{
+    while (b != 0)
+    {
+        int temp = b;
+        b = a % b;
+        a = temp;
+    }
+
+    return a;
+}
+
+int power(int a, int b)
+{
+    int result = 1;
+
+    for (int i = 1; i <= b; i++)
+    {
+        result = result * a;
+    }
+
+    return result;
+}
+
+int main()
+{
+    assert(isPrime(7) == true);
+    assert(isPrime(8) == false);
+    assert(gcd(12, 8) == 4);
+    assert(power(2, 3) == 8);
+
+    cout << "Prime: " << isPrime(7) << endl;
+    cout << "GCD: " << gcd(12, 8) << endl;
+    cout << "Power: " << power(2, 3) << endl;
+
+    cout << "All tests passed!";
+
+    return 0;
+}
+#include <iostream>
+using namespace std;
+
+double area(double radius)
+{
+    return 3.14 * radius * radius;
+}
+
+double area(double length, double width)
+{
+    return length * width;
+}
+
+double area(double base, double height, int)
+{
+    return 0.5 * base * height;
+}
+
+int main()
+{
+    cout << "Circle Area: " << area(5) << endl;
+
+    cout << "Rectangle Area: " << area(4, 6) << endl;
+
+    cout << "Triangle Area: " << area(4, 5, 1) << endl;
+
+    return 0;
+}
+#include <iostream>
+using namespace std;
+
+void divide(int a, int b, int &q, int &r)
+{
+    q = a / b;
+    r = a % b;
+}
+
+int main()
+{
+    int a, b, q, r;
+
+    cout << "Enter first number: ";
+    cin >> a;
+
+    cout << "Enter second number: ";
+    cin >> b;
+
+    if (b == 0)
+    {
+        cout << "Division by zero is not allowed";
+        return 0;
+    }
+
+    divide(a, b, q, r);
+
+    cout << "Quotient: " << q << endl;
+    cout << "Remainder: " << r << endl;
+
+    return 0;
+}
+#include <iostream>
+using namespace std;
+
+int number = 100;
+
+int main()
+{
+    int number = 50;
+
+    cout << "Local variable: " << number << endl;
+
+    cout << "Global variable: " << ::number << endl;
+
+    return 0;
+}

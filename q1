@@ -1,0 +1,51 @@
+// Name: Muhammad Samiullah
+// Roll No: 2026-uam-5611
+
+#include <iostream>
+#include <iomanip>
+using namespace std;
+
+int main() {
+    int reading, days = 0, above10 = 0, highest = 0;
+    int total = 0;
+
+    cout << "Enter units (-1 to stop): ";
+    cin >> reading;
+    if (!cin) {
+        cout << "Invalid input\n";
+        return 0;
+    }
+
+    while (reading != -1) {
+        if (reading < 0) {
+            cout << "Invalid reading. Enter a non-negative value.\n";
+        } else {
+            days++;
+            total += reading;
+
+            if (reading > highest) highest = reading;
+            if (reading > 10) above10++;
+        }
+
+        cout << "Enter units (-1 to stop): ";
+        cin >> reading;
+        if (!cin) {
+            cout << "Invalid input\n";
+            return 0;
+        }
+    }
+
+    if (days == 0) {
+        cout << "No readings entered\n";
+    } else {
+        cout << "Days recorded: " << days << '\n';
+        cout << "Total units: " << total << '\n';
+        cout << fixed << setprecision(2);
+        cout << "Average per day: "
+             << static_cast<double>(total) / days << '\n';
+        cout << "Highest reading: " << highest << '\n';
+        cout << "Days above 10 units: " << above10 << '\n';
+    }
+
+    return 0;
+}

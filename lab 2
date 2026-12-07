@@ -1,0 +1,79 @@
+#include <iostream>
+using namespace std;
+
+int main()
+{
+    double length, width, area, kanal;
+
+    cout << "Enter length: ";
+    cin >> length;
+
+    cout << "Enter width: ";
+    cin >> width;
+
+    area = length * width;
+    kanal = area / 505.857;
+
+    cout << "Area in square metres: " << area << endl;
+    cout << "Area in kanals: " << kanal << endl;
+
+    return 0;
+}
+#include <iostream>
+#include <iomanip>
+using namespace std;
+
+int main()
+{
+    double celsius, fahrenheit, kelvin;
+
+    cout << "Enter temperature in Celsius: ";
+    cin >> celsius;
+
+    fahrenheit = (celsius * 9 / 5) + 32;
+    kelvin = celsius + 273.15;
+
+    cout << fixed << setprecision(2);
+
+    cout << "Fahrenheit: " << fahrenheit << endl;
+    cout << "Kelvin: " << kelvin << endl;
+
+    return 0;
+}
+#include <iostream>
+using namespace std;
+
+int main()
+{
+    int seconds, hours, minutes, remaining;
+
+    cout << "Enter seconds: ";
+    cin >> seconds;
+
+    hours = seconds / 3600;
+    remaining = seconds % 3600;
+
+    minutes = remaining / 60;
+    remaining = remaining % 60;
+
+    cout << "Hours: " << hours << endl;
+    cout << "Minutes: " << minutes << endl;
+    cout << "Seconds: " << remaining << endl;
+
+    return 0;
+}
+#include <iostream>
+#include <climits>
+using namespace std;
+
+int main()
+{
+    int number = INT_MAX;
+
+    cout << "Maximum integer value: " << number << endl;
+
+    cout << "Adding 1 would exceed INT_MAX." << endl;
+    cout << "Signed integer overflow is undefined behavior in C++." << endl;
+
+    return 0;
+}

@@ -1,0 +1,74 @@
+// Name: Muhammad Samiullah
+// Roll No: 2026-uam-5611
+
+#include <iostream>
+#include <cassert>
+#include <iomanip>
+using namespace std;
+
+bool isValidParcel(double weightKg) {
+    return weightKg > 0 && weightKg <= 30;
+}
+
+double shippingCost(double weightKg, double distanceKm,
+                    bool express = false) {
+    double cost = 120 + (40 * weightKg) + (5 * distanceKm);
+    if (express) cost *= 1.25;
+    return cost;
+}
+
+int main() {
+    // Test both functions before taking user input.
+    assert(shippingCost(2, 10) == 250);
+    assert(shippingCost(2, 10, true) == 312.5);
+    assert(shippingCost(0.5, 0) == 140);
+    assert(isValidParcel(0) == false);
+    assert(isValidParcel(30) == true);
+    assert(isValidParcel(31) == false);
+
+    double weight, distance;
+    int expressChoice;
+
+    cout << "Enter parcel weight in kg: ";
+    cin >> weight;
+    if (!cin) {
+        cout << "Invalid input\n";
+        return 0;
+    }
+
+    if (!isValidParcel(weight)) {
+        cout << "Invalid parcel weight. Weight must be more than 0 and at most 30 kg.\n";
+        return 0;
+    }
+
+    cout << "Enter distance in km: ";
+    cin >> distance;
+    if (!cin) {
+        cout << "Invalid input\n";
+        return 0;
+    }
+
+    if (distance < 0) {
+        cout << "Distance cannot be negative.\n";
+        return 0;
+    }
+
+    cout << "Express delivery? (1 = yes, 0 = no): ";
+    cin >> expressChoice;
+    if (!cin) {
+        cout << "Invalid input\n";
+        return 0;
+    }
+
+    if (expressChoice != 0 && expressChoice != 1) {
+        cout << "Invalid express choice.\n";
+        return 0;
+    }
+
+    cout << fixed << setprecision(2);
+    cout << "Shipping cost: Rs. "
+         << shippingCost(weight, distance, expressChoice == 1)
+         << '\n';
+
+    return 0;
+}

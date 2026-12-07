@@ -1,0 +1,91 @@
+// Name: Muhammad Samiullah
+// Roll No: 2026-uam-5611
+
+#include <iostream>
+using namespace std;
+
+int main() {
+    const int correctPIN = 4321;
+    int balance = 10000;
+    int pin, attempts = 0;
+    bool accessGranted = false;
+
+    do {
+        cout << "Enter PIN: ";
+        cin >> pin;
+        if (!cin) {
+            cout << "Invalid input\n";
+            return 0;
+        }
+        attempts++;
+
+        if (pin == correctPIN) {
+            accessGranted = true;
+        } else if (attempts < 3) {
+            cout << "Wrong PIN (" << 3 - attempts
+                 << " attempts left)\n";
+        }
+    } while (!accessGranted && attempts < 3);
+
+    if (!accessGranted) {
+        cout << "Card blocked\n";
+        return 0;
+    }
+
+    int choice;
+    do {
+        cout << "\n1 = Check balance\n2 = Withdraw\n3 = Deposit\n0 = Exit\n";
+        cout << "Choice: ";
+        cin >> choice;
+        if (!cin) {
+            cout << "Invalid input\n";
+            return 0;
+        }
+
+        if (choice == 1) {
+            cout << "Balance: Rs. " << balance << '\n';
+        } else if (choice == 2) {
+            int amount;
+            cout << "Amount: ";
+            cin >> amount;
+            if (!cin) {
+                cout << "Invalid input\n";
+                return 0;
+            }
+
+            if (amount <= 0) {
+                cout << "Invalid amount: must be greater than 0\n";
+            } else if (amount % 500 != 0) {
+                cout << "Invalid amount: must be a multiple of 500\n";
+            } else if (amount > balance) {
+                cout << "Insufficient balance\n";
+            } else {
+                balance -= amount;
+                cout << "Please collect Rs. " << amount
+                     << ". New balance: Rs. " << balance << '\n';
+            }
+        } else if (choice == 3) {
+            int amount;
+            cout << "Amount: ";
+            cin >> amount;
+            if (!cin) {
+                cout << "Invalid input\n";
+                return 0;
+            }
+
+            if (amount <= 0) {
+                cout << "Invalid deposit amount\n";
+            } else {
+                balance += amount;
+                cout << "Deposit successful. New balance: Rs. "
+                     << balance << '\n';
+            }
+        } else if (choice == 0) {
+            cout << "Thank you\n";
+        } else {
+            cout << "Invalid menu choice\n";
+        }
+    } while (choice != 0);
+
+    return 0;
+}

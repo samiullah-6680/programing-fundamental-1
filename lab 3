@@ -1,0 +1,119 @@
+#include <iostream>
+using namespace std;
+
+int main()
+{
+    int a, b, c;
+
+    cout << "Enter three numbers: ";
+    cin >> a >> b >> c;
+
+    if (a > b)
+    {
+        if (a > c)
+            cout << "Largest number is: " << a;
+        else
+            cout << "Largest number is: " << c;
+    }
+    else
+    {
+        if (b > c)
+            cout << "Largest number is: " << b;
+        else
+            cout << "Largest number is: " << c;
+    }
+
+    return 0;
+}
+#include <iostream>
+using namespace std;
+
+int main()
+{
+    int marks;
+
+    cout << "Enter your marks: ";
+    cin >> marks;
+
+    if (marks < 0 || marks > 100)
+        cout << "Invalid marks";
+    else if (marks >= 90)
+        cout << "Grade: A+";
+    else if (marks >= 80)
+        cout << "Grade: A";
+    else if (marks >= 70)
+        cout << "Grade: B";
+    else if (marks >= 60)
+        cout << "Grade: C";
+    else if (marks >= 50)
+        cout << "Grade: D";
+    else
+        cout << "Grade: F";
+
+    return 0;
+}
+#include <iostream>
+using namespace std;
+
+int main()
+{
+    double a, b;
+    char op;
+
+    cout << "Enter first number: ";
+    cin >> a;
+
+    cout << "Enter operator (+, -, *, /): ";
+    cin >> op;
+
+    cout << "Enter second number: ";
+    cin >> b;
+
+    switch (op)
+    {
+        case '+':
+            cout << "Result: " << a + b;
+            break;
+
+        case '-':
+            cout << "Result: " << a - b;
+            break;
+
+        case '*':
+            cout << "Result: " << a * b;
+            break;
+
+        case '/':
+            if (b != 0)
+                cout << "Result: " << a / b;
+            else
+                cout << "Cannot divide by zero";
+            break;
+
+        default:
+            cout << "Invalid operator";
+    }
+
+    return 0;
+}
+#include <iostream>
+using namespace std;
+
+int main()
+{
+    int year;
+
+    cout << "Enter year: ";
+    cin >> year;
+
+    if (year % 400 == 0)
+        cout << "Leap Year";
+    else if (year % 100 == 0)
+        cout << "Not a Leap Year";
+    else if (year % 4 == 0)
+        cout << "Leap Year";
+    else
+        cout << "Not a Leap Year";
+
+    return 0;
+}

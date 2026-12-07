@@ -1,0 +1,24 @@
+#include <iostream>
+using namespace std;
+
+int main()
+{
+    cout << "Name: Muhammad Samiullah" << endl;
+    cout << "Roll Number: 2026-UAM-5611" << endl;
+    cout << "Program: BS Computer Science (Data Science)" << endl;
+
+    return 0;
+}
+#include <iostream>
+using namespace std;
+
+int main()
+{
+    cout << "**********" << endl;
+    cout << "**********" << endl;
+    cout << "**********" << endl;
+    cout << "**********" << endl;
+    cout << "**********" << endl;
+
+    return 0;
+}
